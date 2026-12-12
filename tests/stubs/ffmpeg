@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Test stub for ffmpeg. It reproduces only the behaviour AAXtoMP3 depends on;
+# see tests/test-behaviour.sh for what is and is not covered.
+#
+#   - "-version" prints a version line, which the script parses.
+#   - A file whose content contains TRUNCATED is a damaged AAX. With -xerror
+#     the stub leaves a partial output file and exits 183, as real ffmpeg does.
+#     Without -xerror it exits 0, as real ffmpeg does on a truncated download.
+#   - Otherwise the last argument (the output) is written with a placeholder.
+#   - Every invocation is appended to $STUB_LOG when it is set.
+
+[[ -n "${STUB_LOG:-}" ]] && printf 'ffmpeg %s\n' "$*" >> "$STUB_LOG"
+
+if [[ "${1:-}" == "-version" ]]; then
+  echo "ffmpeg version 7.1 (stub)"
+  exit 0
+fi
+
+args=("$@")
+input=""
+xerror=0
+for ((i = 0; i < ${#args[@]}; i++)); do
+  case "${args[i]}" in
+    # The AAX is the first input. Chapter splits add the cover as a second one.
+    -i) [[ -z "$input" ]] && input="${args[i+1]:-}" ;;
+    -xerror) xerror=1 ;;
+  esac
+done
+output="${args[${#args[@]}-1]}"
+
+if [[ -n "$input" && -f "$input" ]] && grep -q TRUNCATED "$input"; then
+  if (( xerror )); then
+    if [[ "$output" != "-" ]]; then
+      printf 'partial' > "$output"
+    fi
+    echo "stub: corrupt input packet" >&2
+    exit 183
+  fi
+fi
+
+if [[ "$output" != "-" ]]; then
+  printf 'stub' > "$output"
+fi
+exit 0

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Test stub for ffprobe. It reports a fixed duration, no embedded chapters, and
+# tags taken from the file name (<Title>-LC_....aax). A damaged file still
+# probes successfully, as it does with real ffprobe.
+
+[[ -n "${STUB_LOG:-}" ]] && printf 'ffprobe %s\n' "$*" >> "$STUB_LOG"
+
+case " $* " in
+  *" -show_chapters "*) exit 0 ;;
+  *" -show_entries "*) echo "705.373333"; exit 0 ;;
+esac
+
+args=("$@")
+input=""
+for ((i = 0; i < ${#args[@]}; i++)); do
+  if [[ "${args[i]}" == "-i" ]]; then input="${args[i+1]:-}"; fi
+done
+base=$(basename "$input")
+title=${base%%-LC_*}
+
+# Real ffprobe writes its tag report to stderr, and the script reads it there
+# ("2>| $metadata_file"). Same layout: "    key           : value".
+{
+  printf '    title           : %s\n' "$title"
+  printf '    artist          : Test Author\n'
+  printf '    album_artist    : Test Author\n'
+  printf '    album           : %s\n' "$title"
+  printf '    genre           : Audiobook\n'
+  printf '    bitrate         : 128 kb/s\n'
+} >&2
+exit 0
