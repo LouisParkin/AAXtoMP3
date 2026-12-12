@@ -198,6 +198,20 @@ So you can use `--dir-naming-scheme '$(date +%Y)/$artist'`, but using `--file-na
 
 ### Installing Dependencies.
 In general, take a look at [command-not-found.com](https://command-not-found.com/)
+
+#### jq
+Required for `--use-audible-cli-data` and for `.aaxc` files.
+
+__Ubuntu, Linux Mint, Debian__
+```
+sudo apt-get update
+sudo apt-get install jq
+```
+__Fedora, CentOS and RHEL__
+```
+sudo dnf install jq
+```
+
 #### FFMPEG,FFPROBE
 __Ubuntu, Linux Mint, Debian__
 ```
@@ -264,14 +278,17 @@ __Ubuntu, Linux Mint, Debian__
 sudo apt-get update
 sudo apt-get install mp4v2-utils
 ```
+`mp4v2-utils` provides both `mp4art` and `mp4chaps`. Current Debian and Ubuntu releases no longer ship it (removed in Debian Buster and Ubuntu 20.04), because the upstream project is unmaintained. On those releases the conversion still finishes, and the cover image is saved as a `.jpg` beside the audio. Releases older than Ubuntu 20.04 can use the command above.
 
-On Debian and Ubuntu the mp4v2-utils package has been deprecated and removed, as the upsteam project is no longer maintained.
-The package was removed in Debian Buster, and Ubuntu Focal [ 20.04 ].
-
-__CentOS, RHEL & Fedora__
+__Fedora__
 ```
-# CentOS/RHEL and Fedora users make sure that you have enabled atrpms repository in system. Let’s begin installing FFmpeg as per your operating system.
-yum install mp4v2-utils
+sudo dnf install libmp4v2
+```
+`libmp4v2` provides both `mp4art` and `mp4chaps`.
+
+__CentOS and RHEL__
+```
+sudo dnf install libmp4v2
 ```
 __MacOS__
 ```
@@ -286,9 +303,9 @@ __Ubuntu, Linux Mint, Debian__
 sudo apt-get update
 sudo apt-get install mediainfo
 ```
-__CentOS, RHEL & Fedora__
+__Fedora, CentOS and RHEL__
 ```
-yum install mediainfo
+sudo dnf install mediainfo
 ```
 __MacOS__
 ```
