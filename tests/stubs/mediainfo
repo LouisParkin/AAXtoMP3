@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Test stub for mediainfo: prints nothing, so no extra tags are read.
+exit 0

@@ -34,6 +34,8 @@ jobs:
           bash -n AAXtoMP3
           bash -n interactiveAAXtoMP3
           bash -n tests/test-nested-chapters.sh
+          bash -n tests/test-behaviour.sh
+          for f in tests/stubs/*; do bash -n "$f"; done
           bash -n openaudible/flatten-chapters
 
       - name: Syntax-check the Python tools
@@ -47,6 +49,9 @@ jobs:
 
       - name: Run the test suite
         run: ./tests/test-nested-chapters.sh
+
+      - name: Run the behaviour tests (stubbed ffmpeg)
+        run: ./tests/test-behaviour.sh
 
       - name: Smoke-test the CLI entry points
         run: |

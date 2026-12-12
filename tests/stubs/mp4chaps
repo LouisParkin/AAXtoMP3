@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Test stub for mp4chaps: accepts any arguments and does nothing.
+[[ -n "${STUB_LOG:-}" ]] && printf 'mp4chaps %s\n' "$*" >> "$STUB_LOG"
+exit 0
